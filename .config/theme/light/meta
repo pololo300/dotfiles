@@ -3,4 +3,4 @@ icon_theme=Papirus-Light
 prefer_dark=0
 color_scheme=prefer-light
 gtk4_css_symlink=
-wallpaper=$HOME/Pictures/Wallpapers/lowpoly-light.jpg
+wallpaper=$HOME/.config/theme/light/wallpaper.png

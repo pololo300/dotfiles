@@ -3,4 +3,4 @@ icon_theme=Papirus-Dark
 prefer_dark=1
 color_scheme=prefer-dark
 gtk4_css_symlink=/usr/share/themes/catppuccin-mocha-yellow-standard+default/gtk-4.0/gtk.css
-wallpaper=$HOME/Pictures/Wallpapers/fd5f2916-c774-4fd8-a1ed-e3eb76e66b78.jpg
+wallpaper=$HOME/.config/theme/dark/wallpaper.png

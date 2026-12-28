@@ -24,7 +24,7 @@
 @define-color base #1e1e2e;
 @define-color mantle #181825;
 @define-color crust #11111b;
-@define-color wb_bg #262026;
+@define-color wb_bg #1b1b1e;
 /* minimal UI colours: one foreground, one dim, one alert */
 @define-color fg #c9c4cc;
 @define-color dim #8a8590;
