@@ -1,84 +1,93 @@
-@import "mocha.css";
+@import "colors.css";
+
+/* Minimal: one foreground, one dim, one alert colour. colors.css is written by
+   theme-toggle.sh (palette of the current mode + wallpaper-tinted @wb_bg). */
 
 * {
-  font-family: JetBrains Mono;
-  font-size: 17px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 18px;
   min-height: 0;
-  margin: 5px 1px 5px 1px;
-  color: @rosewater ;
-}
-
-#waybar {
-  background: #111111;
-  color: @text;
-  margin: 0px 0px 0px 0px;
-}
-
-#workspaces {
-  /* border-radius: 1rem; */
-  margin: 0px;
-  margin-top: 0px;
-}
-
-#workspaces button {
-  color: @lavender;
-  border-radius: 1rem;
-  padding: 0.0rem;
-}
-
-#custom-music,
-#backlight,
-#clock,
-#battery,
-#pulseaudio,
-#custom-lock,
-#network,
-#custom-power,
-#clock {
-  color: @blue;
-}
-
-#battery {
-  color: @green;
-}
-
-#battery.charging {
-  color: @green;
-}
-
-#battery.warning:not(.charging) {
-  color: @red;
-}
-
-
-#backlight {
-  color: @yellow;
-}
-
-#backlight,
-#battery {
-  border-radius: 0;
-}
-
-#pulseaudio {
-  color: @maroon;
-}
-
-#tray menu * {
-  font-size: 12px;
-  margin: 0px 1px 0px 1px;
-  color: @rosewater ;
-}
-
-#taskbar button {
+  min-width: 0;
+  border: none;
   box-shadow: none;
   text-shadow: none;
-  padding: 0px;
-  border-radius: 9px;
-  margin-top: -3px;
-  margin-bottom: -3px;
-  margin-left: 0px;
-  margin-right: 0px;
-  color: @wb-color;
-  animation: tb_normal 20s ease-in-out 1;
 }
+
+window#waybar {
+  background: @wb_bg;
+  color: @fg;
+}
+
+.modules-left { margin-top: 6px; }
+.modules-right { margin-bottom: 8px; }
+
+#workspaces button,
+#taskbar button {
+  color: @dim;
+  background: transparent;
+  border-radius: 8px;
+  margin: 1px 5px;
+  padding: 4px 0;
+}
+
+#workspaces button:hover,
+#taskbar button:hover {
+  background: alpha(@fg, 0.08);
+}
+
+#workspaces button.active,
+#taskbar button.active {
+  color: @fg;
+  background: alpha(@fg, 0.16);
+}
+
+#workspaces button.urgent { color: @red; }
+
+#taskbar { margin-top: 8px; }
+
+#tray,
+#idle_inhibitor,
+#custom-theme,
+#backlight,
+#pulseaudio,
+#cpu,
+#battery {
+  color: @fg;
+  padding: 6px 0;
+}
+
+/* icons */
+/* proportional symbols: the monospace Nerd Font draws icons outside their cell */
+#idle_inhibitor,
+#custom-theme,
+#backlight,
+#pulseaudio,
+#cpu,
+#battery {
+  font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font";
+  font-size: 21px;
+}
+
+#clock { font-size: 20px; }
+
+/* waybar 0.16 left-aligns custom modules in a vertical bar: make it full width
+   (= "width" in config.jsonc) so "align" can centre the icon */
+#custom-theme { min-width: 44px; }
+
+#idle_inhibitor.deactivated,
+#pulseaudio.muted { color: @dim; }
+
+#battery.warning:not(.charging) { color: @peach; }
+#battery.critical:not(.charging),
+#cpu.high { color: @red; }
+
+tooltip {
+  background: @wb_bg;
+  border: 1px solid alpha(@fg, 0.25);
+  border-radius: 8px;
+}
+
+tooltip label { color: @fg; font-size: 13px; }
+
+#tray menu,
+#tray menu * { font-size: 13px; }

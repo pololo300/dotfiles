@@ -1,108 +1,116 @@
 {
+  // Vertical bar. Top: where am I. Middle: clock. Bottom: system status.
   "layer": "top",
   "position": "left",
-  "spacing": 4,
-  "modules-left": [
-    "battery",
-    "pulseaudio",
-    "tray",
-    "cpu",
-    "backlight",
-    "idle_inhibitor",
-  ],
+  "width": 44,
+  "spacing": 0,
+  "modules-left": ["hyprland/workspaces", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["hyprland/workspaces", "wlr/taskbar"],
+  "modules-right": [
+    "tray",
+    "idle_inhibitor",
+    "custom/theme",
+    "backlight",
+    "pulseaudio",
+    "cpu",
+    "battery"
+  ],
 
-  "clock": {
-    "format": "{:%H\n%M\n==\n%d\n%m}",
-    "interval": 1,
-  },
-
-  "tray": {
-    "icon-size": 21,
-    "spacing": 10,
-  },
-
-  "battery": {
-    "format": "{icon}",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "tooltip": true,
-    "tooltip-format": "{capacity}%",
-  },
-
-
-  "pulseaudio": {
-    "format": "{icon}",
-    "format-muted": "{icon}",
-    "format-icons": {
-      "headphone": "󰋋",
-      "default": ["", "", ""],
-      "muted": "󰝟",
-    },
-    "on-click": "pavucontrol",
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "all-outputs": true,
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
   },
 
   "wlr/taskbar": {
     "format": "{icon}",
-    "icon-size": 20,
-    "icon-theme": "Numix-Circle",
+    "icon-size": 24,
+    "icon-theme": ["Papirus", "hicolor"],
     "tooltip-format": "{title}",
     "on-click": "activate",
-    "on-click-middle": "close",
-    "app_ids-mapping": {
-      "firefoxdeveloperedition": "firefox-developer-edition",
+    "on-click-middle": "close"
+  },
+
+  "clock": {
+    "justify": "center",
+    "align": 0.5,
+    "format": "{:%H\n%M\n<span size='smaller'>%d\n%m</span>}",
+    "interval": 60,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "format": { "today": "<b><u>{}</u></b>" } }
+  },
+
+  "tray": { "icon-size": 20, "spacing": 10 },
+
+  // Same job as scripts/caffeine.sh: stops idle dim, lock and suspend
+  "idle_inhibitor": {
+    "justify": "center",
+    "align": 0.5,
+    "format": "{icon}",
+    "format-icons": { "activated": "󰅶", "deactivated": "󰛊" },
+    "tooltip-format-activated": "Staying awake (click to allow idle)",
+    "tooltip-format-deactivated": "Normal idle (click to stay awake)"
+  },
+
+  "custom/theme": {
+    "justify": "center",
+    "align": 0.5,
+    "format": "{text}",
+    "exec": "$HOME/.local/share/bin/theme-toggle.sh status",
+    "interval": "once",
+    "signal": 12,
+    "on-click": "$HOME/.local/share/bin/theme-toggle.sh toggle",
+    "tooltip-format": "Switch light/dark"
+  },
+
+  // no "device": waybar picks the real backlight (amdgpu_bl*)
+  "backlight": {
+    "justify": "center",
+    "align": 0.5,
+    "format": "{icon}",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "tooltip-format": "Brightness {percent}%",
+    "on-scroll-up": "brightnessctl -q set 5%+",
+    "on-scroll-down": "brightnessctl -q -n set 5%-"
+  },
+
+  "pulseaudio": {
+    "justify": "center",
+    "align": 0.5,
+    "format": "{icon}",
+    "format-muted": "󰝟",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "default": ["󰕿", "󰖀", "󰕾"]
     },
-    "rewrite": {
-      "Firefox Web Browser": "Firefox",
-      "Foot Server": "Terminal",
-    },
+    "scroll-step": 5,
+    "tooltip-format": "{volume}%  {desc}",
+    "on-click": "pavucontrol",
+    "on-click-right": "pamixer -t"
   },
 
   "cpu": {
-    "interval": 10,
-    "format": "{usage}%",
-    "format-alt": "{icon0}{icon1}{icon2}{icon3}",
-    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "justify": "center",
+    "align": 0.5,
+    "interval": 5,
+    "format": "󰻠\n<span size='x-small'>{usage}</span>",
+    "states": { "high": 85 },
+    "on-click": "kitty btop"
   },
 
-  "backlight": {
-    "device": "intel_backlight",
-    "rotate": 0,
-    "format": "{icon}",
-    "format-icons": ["", "", "", "", "", "", "", "", ""],
-    "on-scroll-up": "brightnessctl set 1%+",
-    "on-scroll-down": "brightnessctl set 1%-",
-    "min-length": 1,
-  },
-
-  "hyprland/workspaces": {
-      "disable-scroll": true,
-      // "rotate": ,
-      "all-outputs": true,
-      "active-only": false,
-      "on-click": "activate",
-      "disable-scroll": false,
-      "on-scroll-up": "hyprctl dispatch workspace -1",
-      "on-scroll-down": "hyprctl dispatch workspace +1",
-      "persistent-workspaces": {
-      }
-  },
-
-  "idle_inhibitor": {
-      "format": "{icon}",
-      "format-icons": ["", ""],
-      "on-click": "hyprctl dispatch toggleidle",
-      "tooltip-format": "Idle Inhibition: {state}"
+  "battery": {
+    "justify": "center",
+    "align": 0.5,
+    "interval": 30,
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon}\n<span size='x-small'>{capacity}</span>",
+    "format-icons": {
+      "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+      "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+    },
+    "tooltip-format": "{capacity}%  {timeTo}\n{power:.1f} W"
   }
 }
-
-
-// positions generated based on config.ctl //
-
-	"modules-left": ["custom/padd","","custom/padd"],
-	"modules-center": ["custom/padd","","custom/padd"],
-	"modules-right": ["custom/padd","","custom/padd"],
-
-
-// sourced from modules based on config.ctl //
-

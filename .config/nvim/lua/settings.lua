@@ -37,7 +37,7 @@ vim.opt.foldlevel = 99 -- start with everything unfolded
 vim.opt.foldlevelstart = 99
 vim.opt.foldenable = true
 
-vim.g.coneallevel = 1
+vim.opt.conceallevel = 0
 vim.opt.wildmenu = true
 vim.opt.wildmode = "longest:full,full"
 vim.opt.wildignore = "*.o,*.obj,*.pyc,*.class,*.swp,*.bak"

@@ -3,7 +3,6 @@ vim.pack.add({
 	{ src = "https://github.com/numToStr/Comment.nvim" },
 	{ src = "https://github.com/folke/todo-comments.nvim" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
-	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 	{ src = "https://github.com/Aasim-A/scrollEOF.nvim" },
 	{ src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
 	{ src = "https://github.com/hat0uma/csvview.nvim" },
@@ -11,7 +10,6 @@ vim.pack.add({
 
 require("scrollEOF").setup({})
 require("nvim-autopairs").setup()
-require("render-markdown").setup()
 require("ibl").setup()
 require("todo-comments").setup()
 require("csvview").setup({

@@ -1,0 +1,10 @@
+set window-title-basename "true"
+set selection-clipboard "clipboard"
+set font "JetBrainsMono Nerd Font 12"
+
+# Recolor book content's color
+set recolor                     "false"
+set recolor-keephue             "true"                 # keep original color
+
+# colours: theme-dark.conf / theme-light.conf, picked by theme-toggle.sh
+include current-theme.conf
