@@ -43,19 +43,23 @@ EOF
 
 notify_vol() {
     [ -z "${vol}" ] && return
-    angle=$(( (($vol + 2) / 5) * 5 ))
-    ico="${icodir}/vol-${angle}.svg"
+    # icons come from the icon theme
+    if [ "$vol" -eq 0 ]; then ico="audio-volume-muted"
+    elif [ "$vol" -lt 34 ]; then ico="audio-volume-low"
+    elif [ "$vol" -lt 67 ]; then ico="audio-volume-medium"
+    else ico="audio-volume-high"; fi
+    [ "${srce}" = "--default-source" ] && ico="microphone-sensitivity-high"
     bar=$(seq -s "." $(($vol / 15)) | sed 's/[0-9]//g')
     notify-send -a "t2" -r 91190 -t 800 -i "${ico}" "${vol}${bar}" "${nsink}"
 }
 
 notify_mute() {
     mute=$(pamixer "${srce}" --get-mute | cat)
-    [ "${srce}" == "--default-source" ] && dvce="mic" || dvce="speaker"
+    [ "${srce}" == "--default-source" ] && dvce="microphone-sensitivity" || dvce="audio-volume"
     if [ "${mute}" == "true" ]; then
-        notify-send -a "t2" -r 91190 -t 800 -i "${icodir}/muted-${dvce}.svg" "muted" "${nsink}"
+        notify-send -a "t2" -r 91190 -t 800 -i "${dvce}-muted" "muted" "${nsink}"
     else
-        notify-send -a "t2" -r 91190 -t 800 -i "${icodir}/unmuted-${dvce}.svg" "unmuted" "${nsink}"
+        notify-send -a "t2" -r 91190 -t 800 -i "${dvce}-high" "unmuted" "${nsink}"
     fi
 }
 
@@ -145,7 +149,6 @@ toggle_output() {
 # Main script logic
 
 # Set default variables
-icodir="${confDir}/dunst/icons/vol"
 step=5
 # Parse options
 while getopts "iop:st" opt; do
