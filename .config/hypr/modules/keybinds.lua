@@ -67,6 +67,7 @@ hl.bind(mainMod .. " + R", hl.dsp.window.move({ out_of_group = "left" }))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(scrPath .. "/screenshot.sh s"))
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd(scrPath .. "/screenshot.sh sf"))
 hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd(scrPath .. "/screenshot.sh m"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(scrPath .. "/ocr.sh")) -- OCR region to clipboard
 hl.bind("Print", hl.dsp.exec_cmd(scrPath .. "/screenshot.sh p"))
 
 -- Move / change window focus
